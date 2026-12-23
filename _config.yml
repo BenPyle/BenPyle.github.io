@@ -1,3 +1,4 @@
-name: Ben Pye
+name: Benjamin Pyle
+url: https://benpyle.com
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title
