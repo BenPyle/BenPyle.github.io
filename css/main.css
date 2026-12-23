@@ -2,6 +2,13 @@ body {
     margin: 60px auto;
     width: 70%;
 }
+@media (max-width: 640px) {
+    body {
+        margin: 24px auto;
+        width: 90%;
+        overflow-wrap: anywhere;
+    }
+}
 nav ul, footer ul {
     font-family:'Helvetica', 'Arial', 'Sans-Serif';
     padding: 0px;
@@ -14,16 +21,29 @@ nav ul li, footer ul li {
 }
 a {
     text-decoration: none;
-    color: #999;
+    color: #707070;
 }
-a:hover {
+main a {
+    text-decoration: underline;
+    text-decoration-color: #bbb;
+    text-underline-offset: .15em;
+}
+a:hover, a:focus-visible {
     text-decoration: underline;
 }
 h1 {
     font-size: 3em;
     font-family:'Helvetica', 'Arial', 'Sans-Serif';
 }
-p {
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+p, .blurb h2 {
     font-size: 1.5em;
     line-height: 1.4em;
     color: #333;
