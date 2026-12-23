@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="single">
+  <a class="back" href="/#{{ page.slug_id }}">← All research</a>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="authors">{{ page.authors | join: ", " | escape }}</p>
+  {% if page.journal %}<p class="venue"><cite>{{ page.journal | escape }}</cite> {{ page.citation | escape }} ({{ page.year }})</p>{% elsif page.status %}<p class="venue">{{ page.status | escape }}</p>{% endif %}
+  <div class="actions">
+    {% for resource in page.resources %}<a href="{{ resource.href | escape }}">{{ resource.label }}</a>{% endfor %}
+  </div>
+  {% assign abstract = content | strip %}
+  {% if abstract != "" %}
+  <h2>Abstract</h2>
+  <div class="abstract">{{ content }}</div>
+  {% endif %}
+</article>

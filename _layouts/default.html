@@ -1,30 +1,61 @@
-<!DOCTYPE html>
-	<html lang="en">
-		<head>
-			<meta charset="utf-8">
-			<meta name="viewport" content="width=device-width, initial-scale=1">
-			<title>{{ page.title }}</title>
-			<link rel="canonical" href="https://benpyle.com{{ page.url }}">
-			<link rel="stylesheet" type="text/css" href="/css/main.css">
-		</head>
-		<body>
-			<nav>
-	    		<ul>
-	        		<li><a href="/">Papers</a></li>
-		        	<li><a href="/about">About</a></li>
-	        		<li><a href="/cv">CV</a></li>
-	    		</ul>
-			</nav>
-			<main class="container">
-			
-			{{ content }}
-			
-			</main>
-			<footer>
-	    		<ul>
-	        		<li><a href="mailto:ben.d.pyle@gmail.com">email</a></li>
-	        		<li><a href="https://github.com/benpyle">github.com/benpyle</a></li>
-				</ul>
-			</footer>
-		</body>
-	</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign url = page.url | absolute_url %}
+  {% assign description = page.description | default: "Benjamin Pyle, Associate Professor of Law at Boston University. Research in empirical legal studies, employment, and criminal justice." %}
+  {% capture title %}{% if page.url == "/" %}Benjamin Pyle | Boston University School of Law{% else %}{{ page.title }} | Benjamin Pyle{% endif %}{% endcapture %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="Benjamin Pyle">
+  <link rel="canonical" href="{{ url | escape }}">
+  <meta property="og:site_name" content="Benjamin Pyle">
+  <meta property="og:type" content="{% if page.layout == 'paper' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ url | escape }}">
+  <meta name="twitter:card" content="summary">
+  {% if page.layout == 'paper' %}
+  <meta name="citation_title" content="{{ page.title | escape }}">
+  {% for author in page.authors %}<meta name="citation_author" content="{{ author | escape }}">
+  {% endfor %}
+  {% if page.year %}<meta name="citation_publication_date" content="{{ page.year }}">{% endif %}
+  {% if page.journal %}<meta name="citation_journal_title" content="{{ page.journal | escape }}">{% endif %}
+  {% if page.volume %}<meta name="citation_volume" content="{{ page.volume }}">{% endif %}
+  {% if page.first_page %}<meta name="citation_firstpage" content="{{ page.first_page }}">{% endif %}
+  {% if page.doi %}<meta name="citation_doi" content="{{ page.doi }}">{% endif %}
+  {% for resource in page.resources %}{% if resource.label == 'PDF' %}<meta name="citation_pdf_url" content="{{ resource.href | absolute_url | escape }}">{% endif %}{% endfor %}
+  {% endif %}
+  <link rel="stylesheet" href="/css/main.css?v=20261222">
+</head>
+<body class="academic">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="identity">
+      {% if page.url == "/" %}<h1>Benjamin Pyle</h1>{% else %}<a class="name" href="/">Benjamin Pyle</a>{% endif %}
+      <p>Associate Professor of Law, Boston University</p>
+    </div>
+    <nav aria-label="Main">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% elsif page.layout == 'paper' %} aria-current="true"{% endif %}>Research</a>
+      <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="/cv/"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>CV</a>
+    </nav>
+    <div class="profiles">
+      <a href="mailto:benpyle@bu.edu">benpyle@bu.edu</a>
+      <a href="https://www.bu.edu/law/profile/benjamin-david-pyle/">BU Law</a>
+      <a href="https://scholar.google.com/citations?user=fSJeAmEAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2822942">SSRN</a>
+    </div>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer class="colophon">
+    <a href="/">Benjamin Pyle</a>
+    <a href="mailto:ben.d.pyle@gmail.com">Personal email</a>
+    <a href="https://github.com/BenPyle">GitHub</a>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
