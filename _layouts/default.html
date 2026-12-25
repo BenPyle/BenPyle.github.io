@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {% if jekyll.environment == "production" %}
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GBDWKPPTE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4GBDWKPPTE', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
+  {% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign url = page.url | absolute_url %}
   {% assign description = page.description | default: "Benjamin Pyle, Associate Professor of Law at Boston University. Research in empirical legal studies, employment, and criminal justice." %}
